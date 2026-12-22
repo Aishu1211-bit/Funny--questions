@@ -1,9 +1,11 @@
 
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Important Investigation 😂</title>
+
 <style>
 body {
   font-family: Arial, sans-serif;
@@ -20,19 +22,27 @@ body {
   box-shadow: 0 8px 25px #0002;
 }
 h1 { color: #ff4f81; }
-#question { font-size: 23px; font-weight: bold; }
+#question {
+  font-size: 23px;
+  font-weight: bold;
+  margin: 25px 0;
+}
 button {
-  padding: 13px 25px;
-  margin: 10px 5px;
+  padding: 13px 20px;
+  margin: 8px 5px;
   border: 0;
   border-radius: 15px;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: bold;
   cursor: pointer;
+  background: #ffb5ca;
 }
-.yes { background: #8ee6a2; }
-.no { background: #ff9b9b; }
-#reaction { min-height: 55px; color: #744; }
+button:disabled { opacity: 0.6; }
+#reaction {
+  min-height: 55px;
+  color: #744;
+  font-size: 17px;
+}
 #bar {
   background: #eee;
   height: 12px;
@@ -47,44 +57,98 @@ button {
 }
 </style>
 </head>
+
 <body>
 <div class="box">
 <h1>🚨 IMPORTANT INVESTIGATION 🚨</h1>
-<p>We need to discuss your life decisions.</p>
-<div id="bar"><div id="progress"></div></div>
-<p id="number">Question 1</p>
-<div id="question">Did you poop today? 💩</div>
+<p>Hiii! Welcome to a very serious investigation. 😂</p>
+
+<div id="bar">
+<div id="progress"></div>
+</div>
+
+<p id="number">Question 1 of 4</p>
+<div id="question">Hii, hallooo!! How are you?</div>
+<div id="options"></div>
 <p id="reaction"></p>
-<button class="yes" onclick="answer('yes')">YES 😂</button>
-<button class="no" onclick="answer('no')">NO 😭</button>
 </div>
 
 <script>
+
 const questions = [
-["Did you poop today? 💩","Good. Your digestive system is employed.","WHAT?! We need to investigate."],
-["Have you brushed your teeth today? 🪥","Congratulations on basic human functioning.","Your dentist just felt a disturbance."],
-["How many times did you fart today? 💨","A true environmental hazard.","Impossible. You're clearly hiding something."],
-["Have you ever smelled your own armpit? 🤨","Science demands sacrifices.","Don't lie. We all have."],
-["Have you talked to yourself in the mirror? 🪞","Finally, someone who understands you.","Your imaginary therapist is disappointed."],
-["Have you ever opened the fridge and forgotten why? 🧊","A classic human malfunction.","Suspiciously efficient memory."],
-["Do you sing when nobody is around? 🎤","The world is not ready for your talent.","You missed your world tour."],
-["Have you ever eaten something after dropping it? 🍕","Five-second rule expert detected.","Fancy royalty, apparently."],
-["Do you sometimes smell your clothes to check if they're clean? 👕","Laundry detective level: expert.","Rich behaviour. Respect."],
-["Are you actually a normal human being? 👽","We have our doubts.","THAT'S EXACTLY WHAT AN ALIEN WOULD SAY."]
+{
+  question: "Hii, hallooo!! How are you? 🥰",
+  options: [
+    ["Good!", "Awww! Someone is having a good day! ❤️"],
+    ["Okay-ish.", "Okay-ish is also an emotion. 😂"],
+    ["Vere pani ille?", "Enthoru chodyam aanu! Just checking on you! 💀"]
+  ]
+},
+{
+  question: "Did you take a bath today? 🚿",
+  options: [
+    ["No, how do you know?", "Your secrets are not safe with me. 💀😂"],
+    ["Yes, yes!", "Breaking news! A clean human has been spotted! 📰"]
+  ]
+},
+{
+  question: "Did you poop today? 💩",
+  options: [
+    ["Yes!", "Excellent! Your system is working perfectly. 😂"],
+    ["No, no!", "Should we call a plumber or a doctor? 😭"]
+  ]
+},
+{
+  question: "How's your mental health? 🧠",
+  options: [
+    ["Happy 😊", "Look at you! Spreading happiness! Keep it up! ❤️"],
+    ["Sad 🥲", "Sending hugs. Hope things get better soon. 🫂"],
+    ["Okay-ish 😐", "The official national mood of adulthood. 💀"]
+  ]
+}
 ];
 
 let current = 0;
-let score = 0;
+let answers = [];
 
-function answer(choice) {
-  if(choice === "yes") score++;
-  document.querySelectorAll("button").forEach(b => b.disabled = true);
+function showQuestion() {
+  const q = questions[current];
+
+  document.getElementById("number").innerText =
+    "Question " + (current + 1) + " of 4";
+
+  document.getElementById("question").innerText = q.question;
+
+  document.getElementById("progress").style.width =
+    (current / questions.length * 100) + "%";
+
+  document.getElementById("reaction").innerText = "";
+
+  const options = document.getElementById("options");
+  options.innerHTML = "";
+
+  q.options.forEach((option, index) => {
+    const button = document.createElement("button");
+    button.innerText = option[0];
+
+    button.onclick = () => selectAnswer(index);
+
+    options.appendChild(button);
+  });
+}
+
+function selectAnswer(index) {
+  const q = questions[current];
+  answers.push(q.options[index][0]);
+
+  document.getElementById("options").innerHTML = "";
   document.getElementById("reaction").innerText =
-    questions[current][choice === "yes" ? 1 : 2];
+    q.options[index][1];
 
   setTimeout(() => {
     current++;
-    if(current < questions.length) {
+
+    if (current < questions.length) {
       showQuestion();
     } else {
       finish();
@@ -92,26 +156,22 @@ function answer(choice) {
   }, 1800);
 }
 
-function showQuestion() {
-  document.getElementById("question").innerText = questions[current][0];
-  document.getElementById("number").innerText = "Question " + (current+1);
-  document.getElementById("progress").style.width = (current*10) + "%";
-  document.getElementById("reaction").innerText = "";
-  document.querySelectorAll("button").forEach(b => b.disabled = false);
+function finish() {
+  document.getElementById("progress").style.width = "100%";
+
+  document.querySelector(".box").innerHTML = `
+    <h1>🎉 INVESTIGATION COMPLETE 🎉</h1>
+    <h2>Official Life Report 😂</h2>
+    <p>You survived all 4 extremely important questions!</p>
+    <h2>🏆 Certificate of Questionable Behaviour 🏆</h2>
+    <p>Thank you for cooperating with this very unnecessary investigation.</p>
+    <h2>CASE CLOSED! 💀❤️</h2>
+    <button onclick="location.reload()">Take Again 🔄</button>
+  `;
 }
 
-function finish() {
-  document.querySelector(".box").innerHTML =
-  "<h1>🎉 INVESTIGATION COMPLETE 🎉</h1>" +
-  "<h2>Your Human Score: " + score + "/10</h2>" +
-  "<p>" + (score >= 8 ?
-  "You are a certified chaotic human. Please seek supervision. 😂" :
-  score >= 5 ?
-  "You're suspiciously normal. We don't trust you. 🤨" :
-  "WHAT ARE YOU?! A mysterious creature?! 👽") +
-  "</p><h2>😂 Case Closed 😂</h2>";
-  document.getElementById("progress").style.width = "100%";
-}
+showQuestion();
+
 </script>
 </body>
 </html>
