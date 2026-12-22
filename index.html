@@ -156,19 +156,35 @@ function selectAnswer(index) {
   }, 1800);
 }
 
+
 function finish() {
   document.getElementById("progress").style.width = "100%";
+
+  const report = questions.map((q, i) =>
+    q.question + "\nAnswer: " + answers[i]
+  ).join("\n\n");
+
+  const message =
+    "Hiii Aishu! 😂❤️\n\n" +
+    "I completed your funny investigation!\n\n" +
+    report +
+    "\n\nCase Closed! 💀";
+
+  const whatsappLink =
+    "https://wa.me/918078461570?text=" +
+    encodeURIComponent(message);
 
   document.querySelector(".box").innerHTML = `
     <h1>🎉 INVESTIGATION COMPLETE 🎉</h1>
     <h2>Official Life Report 😂</h2>
     <p>You survived all 4 extremely important questions!</p>
-    <h2>🏆 Certificate of Questionable Behaviour 🏆</h2>
-    <p>Thank you for cooperating with this very unnecessary investigation.</p>
-    <h2>CASE CLOSED! 💀❤️</h2>
-    <button onclick="location.reload()">Take Again 🔄</button>
+    <h2>🏆 Case Closed! 💀❤️</h2>
+    <button onclick="window.open('${whatsappLink}', '_blank')">
+      Send my answers to Aishu ❤️
+    </button>
   `;
 }
+
 
 showQuestion();
 
