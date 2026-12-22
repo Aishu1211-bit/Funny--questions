@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Important Investigation 😂</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffecd2,#fcb69f);
+  text-align: center;
+  padding: 25px 15px;
+}
+.box {
+  background: white;
+  max-width: 430px;
+  margin: 50px auto;
+  padding: 30px 20px;
+  border-radius: 25px;
+  box-shadow: 0 8px 25px #0002;
+}
+h1 { color: #ff4f81; }
+#question { font-size: 23px; font-weight: bold; }
+button {
+  padding: 13px 25px;
+  margin: 10px 5px;
+  border: 0;
+  border-radius: 15px;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.yes { background: #8ee6a2; }
+.no { background: #ff9b9b; }
+#reaction { min-height: 55px; color: #744; }
+#bar {
+  background: #eee;
+  height: 12px;
+  border-radius: 10px;
+  margin: 25px 0;
+}
+#progress {
+  background: #ff4f81;
+  height: 12px;
+  width: 0%;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+<div class="box">
+<h1>🚨 IMPORTANT INVESTIGATION 🚨</h1>
+<p>We need to discuss your life decisions.</p>
+<div id="bar"><div id="progress"></div></div>
+<p id="number">Question 1</p>
+<div id="question">Did you poop today? 💩</div>
+<p id="reaction"></p>
+<button class="yes" onclick="answer('yes')">YES 😂</button>
+<button class="no" onclick="answer('no')">NO 😭</button>
+</div>
+
+<script>
+const questions = [
+["Did you poop today? 💩","Good. Your digestive system is employed.","WHAT?! We need to investigate."],
+["Have you brushed your teeth today? 🪥","Congratulations on basic human functioning.","Your dentist just felt a disturbance."],
+["How many times did you fart today? 💨","A true environmental hazard.","Impossible. You're clearly hiding something."],
+["Have you ever smelled your own armpit? 🤨","Science demands sacrifices.","Don't lie. We all have."],
+["Have you talked to yourself in the mirror? 🪞","Finally, someone who understands you.","Your imaginary therapist is disappointed."],
+["Have you ever opened the fridge and forgotten why? 🧊","A classic human malfunction.","Suspiciously efficient memory."],
+["Do you sing when nobody is around? 🎤","The world is not ready for your talent.","You missed your world tour."],
+["Have you ever eaten something after dropping it? 🍕","Five-second rule expert detected.","Fancy royalty, apparently."],
+["Do you sometimes smell your clothes to check if they're clean? 👕","Laundry detective level: expert.","Rich behaviour. Respect."],
+["Are you actually a normal human being? 👽","We have our doubts.","THAT'S EXACTLY WHAT AN ALIEN WOULD SAY."]
+];
+
+let current = 0;
+let score = 0;
+
+function answer(choice) {
+  if(choice === "yes") score++;
+  document.querySelectorAll("button").forEach(b => b.disabled = true);
+  document.getElementById("reaction").innerText =
+    questions[current][choice === "yes" ? 1 : 2];
+
+  setTimeout(() => {
+    current++;
+    if(current < questions.length) {
+      showQuestion();
+    } else {
+      finish();
+    }
+  }, 1800);
+}
+
+function showQuestion() {
+  document.getElementById("question").innerText = questions[current][0];
+  document.getElementById("number").innerText = "Question " + (current+1);
+  document.getElementById("progress").style.width = (current*10) + "%";
+  document.getElementById("reaction").innerText = "";
+  document.querySelectorAll("button").forEach(b => b.disabled = false);
+}
+
+function finish() {
+  document.querySelector(".box").innerHTML =
+  "<h1>🎉 INVESTIGATION COMPLETE 🎉</h1>" +
+  "<h2>Your Human Score: " + score + "/10</h2>" +
+  "<p>" + (score >= 8 ?
+  "You are a certified chaotic human. Please seek supervision. 😂" :
+  score >= 5 ?
+  "You're suspiciously normal. We don't trust you. 🤨" :
+  "WHAT ARE YOU?! A mysterious creature?! 👽") +
+  "</p><h2>😂 Case Closed 😂</h2>";
+  document.getElementById("progress").style.width = "100%";
+}
+</script>
+</body>
+</html>
